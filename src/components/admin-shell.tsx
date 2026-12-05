@@ -39,6 +39,7 @@ const NAV = [
   { href: "/patients", label: "Patients" },
   { href: "/reviews", label: "Reviews" },
   { href: "/appointments", label: "Appointments" },
+  { href: "/ai-quality", label: "AI quality" },
   { href: "/audit", label: "Audit log" },
 ];
 

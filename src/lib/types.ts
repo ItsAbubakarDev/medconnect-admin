@@ -161,3 +161,43 @@ export interface AppointmentItem {
   cancelled_by: "patient" | "doctor" | "admin" | null;
   created_at: string;
 }
+
+// ---- AI quality (GET /admin/ai-quality): how doctors judged the AI scribe. Counts only.
+
+export interface AiLineCounts {
+  lines: number;
+  accepted: number;
+  edited: number;
+  rejected: number;
+  pending: number;
+  unsupported: number;
+  unsupported_rejected: number;
+  edit_change_pct: number | null; // how much of an edited line the doctor changed, on average (0-100)
+}
+
+export interface AiFieldQuality extends AiLineCounts {
+  field: string;
+}
+
+export interface AiModelQuality extends AiLineCounts {
+  note_model: string | null;
+  sessions: number;
+}
+
+export interface AiFlagCounts {
+  origin: string; // rules | ai
+  total: number;
+  open: number;
+  acknowledged: number;
+  resolved: number;
+  dismissed: number;
+}
+
+export interface AiQuality {
+  days: number | null;
+  since: string | null;
+  sessions: { total: number; by_status: Record<string, number>; reviewed: number };
+  by_field: AiFieldQuality[];
+  by_model: AiModelQuality[];
+  red_flags: AiFlagCounts[];
+}

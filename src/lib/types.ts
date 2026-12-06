@@ -172,6 +172,8 @@ export interface AiLineCounts {
   pending: number;
   unsupported: number;
   unsupported_rejected: number;
+  unverified: number; // the doctor was warned: medicines or numbers the cited lines don't contain
+  unverified_rejected: number;
   edit_change_pct: number | null; // how much of an edited line the doctor changed, on average (0-100)
 }
 

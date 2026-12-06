@@ -74,6 +74,18 @@ function lineColumns<T extends AiLineCounts>(): Column<T>[] {
           </span>
         ),
     },
+    {
+      header: "Medicine / number warnings",
+      cell: (r) =>
+        r.unverified === 0 ? (
+          <Muted>0</Muted>
+        ) : (
+          <span>
+            {r.unverified}
+            <span className="block text-xs text-slate-500">{r.unverified_rejected} rejected</span>
+          </span>
+        ),
+    },
   ];
 }
 
@@ -110,6 +122,8 @@ function totals(rows: AiLineCounts[]): AiLineCounts {
     pending: sum("pending"),
     unsupported: sum("unsupported"),
     unsupported_rejected: sum("unsupported_rejected"),
+    unverified: sum("unverified"),
+    unverified_rejected: sum("unverified_rejected"),
     edit_change_pct: null,
   };
 }
@@ -141,7 +155,7 @@ function Figures({ q }: { q: AiQuality }) {
       </Section>
 
       <Section title="Draft-note lines" note="Percentages are of the lines a doctor decided on.">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           <Stat label="Accepted as written" value={pct(all.accepted, judged)} hint={`${all.accepted} of ${judged} lines`} />
           <Stat label="Edited" value={pct(all.edited, judged)} hint={`${all.edited} of ${judged} lines`} />
           <Stat label="Rejected" value={pct(all.rejected, judged)} hint={`${all.rejected} of ${judged} lines`} />
@@ -149,6 +163,11 @@ function Figures({ q }: { q: AiQuality }) {
             label="Unsupported lines rejected"
             value={pct(all.unsupported_rejected, all.unsupported)}
             hint={`${all.unsupported_rejected} of ${all.unsupported} lines marked unsupported`}
+          />
+          <Stat
+            label="Warned lines rejected"
+            value={pct(all.unverified_rejected, all.unverified)}
+            hint={`${all.unverified_rejected} of ${all.unverified} lines with a medicine or number not in the cited lines`}
           />
         </div>
       </Section>

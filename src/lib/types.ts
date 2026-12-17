@@ -1,4 +1,4 @@
-// Mirrors the admin API contract (medconnect-backend /admin/*). Admins never see health data:
+// Mirrors the admin API contract (hamaradoctor-backend /admin/*). Admins never see health data:
 // no medical records, prescriptions, documents, assistant chats, reasons for visit or notes.
 
 export type VerificationStatus = "draft" | "pending" | "verified" | "rejected" | "suspended";

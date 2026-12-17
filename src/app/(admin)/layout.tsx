@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     return (
       <div className="px-4 py-20 text-center">
         <h1 className="text-xl font-semibold text-ink">This account can&apos;t use the admin site</h1>
-        <p className="mt-2 text-slate-600">Only MedConnect admin accounts can sign in here.</p>
+        <p className="mt-2 text-slate-600">Only hamaradoctor admin accounts can sign in here.</p>
         <Button
           className="mt-6"
           onClick={async () => {

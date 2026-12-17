@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * MedConnect palette (same tokens as the patient/doctor app) — light mode only.
+ * hamaradoctor palette (same tokens as the patient/doctor app) — light mode only.
  *   brand (teal) : identity, links, primary buttons
  *   ink   (navy) : headings; body text uses Tailwind's slate scale
  */

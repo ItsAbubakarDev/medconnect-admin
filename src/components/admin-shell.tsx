@@ -154,7 +154,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 </svg>
               </span>
               <span>
-                MedConnect <span className="text-brand-700">Admin</span>
+                hamaradoctor <span className="text-brand-700">Admin</span>
               </span>
             </Link>
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">

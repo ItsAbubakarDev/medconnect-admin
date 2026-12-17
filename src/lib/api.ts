@@ -218,7 +218,7 @@ export async function api<T>(path: string, { method = "GET", body, auth = true, 
       });
     } catch (e) {
       if (signal?.aborted) throw e;
-      throw new ApiError(0, "Can't reach the MedConnect server. Check your connection and that the backend is running.");
+      throw new ApiError(0, "Can't reach the hamaradoctor server. Check your connection and that the backend is running.");
     }
   };
 

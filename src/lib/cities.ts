@@ -1,5 +1,5 @@
 // The cities a doctor can practise in, for the doctors filter. Same list, same order, as
-// medconnect-backend/app/core/cities.py and client/src/lib/cities.ts.
+// hamaradoctor-backend/app/core/cities.py and client/src/lib/cities.ts.
 export const CITIES = [
   "Karachi",
   "Lahore",

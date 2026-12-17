@@ -8,8 +8,8 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "MedConnect Admin", template: "%s · MedConnect Admin" },
-  description: "MedConnect's internal admin site.",
+  title: { default: "hamaradoctor Admin", template: "%s · hamaradoctor Admin" },
+  description: "hamaradoctor's internal admin site.",
   // Never indexed (also sent as the X-Robots-Tag header, see next.config.ts).
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };

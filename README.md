@@ -1,9 +1,9 @@
-# MedConnect Admin
+# hamaradoctor Admin
 
 The internal admin site: verify doctors against the PMDC register, suspend or reinstate them,
 deactivate accounts, moderate reviews, and read appointments and the audit log. It is a separate
 Next.js app from the patient/doctor app (`../client`) and talks to the same FastAPI backend
-(`../medconnect-backend`) through its `/admin/*` API.
+(`../hamaradoctor-backend`) through its `/admin/*` API.
 
 Admins never see health data: no medical records, prescriptions, documents, assistant chats,
 reasons for visit or notes.
@@ -30,7 +30,7 @@ BACKEND_URL=https://api.example.com npm run start   # port 3002
 Admin accounts can't sign up. Create one on the backend:
 
 ```bash
-cd ../medconnect-backend && venv/bin/python scripts/create_admin.py
+cd ../hamaradoctor-backend && venv/bin/python scripts/create_admin.py
 ```
 
 It asks for the email and password. Sign in on this site with them.

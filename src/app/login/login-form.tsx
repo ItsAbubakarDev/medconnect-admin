@@ -105,12 +105,12 @@ export function LoginForm() {
             </svg>
           </span>
           <span>
-            MedConnect <span className="text-brand-700">Admin</span>
+            hamaradoctor <span className="text-brand-700">Admin</span>
           </span>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
           <h1 className="text-xl font-bold text-ink">Sign in</h1>
-          <p className="mt-1 text-sm text-slate-600">For MedConnect staff only.</p>
+          <p className="mt-1 text-sm text-slate-600">For hamaradoctor staff only.</p>
           <form onSubmit={submit} className="mt-5 space-y-4">
             {next && !error && <Alert tone="info">Please sign in to continue.</Alert>}
             {/* suppressHydrationWarning: browser extensions (e.g. temp-mail, password managers)

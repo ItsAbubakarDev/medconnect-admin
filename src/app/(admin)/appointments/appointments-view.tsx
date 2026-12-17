@@ -30,7 +30,7 @@ const PAGE_SIZE = 25;
 const FILTERS = ["status", "date_from", "date_to", "doctor_id", "patient_id"] as const;
 type Filters = Record<(typeof FILTERS)[number], string>;
 
-const CANCELLED_BY: Record<string, string> = { patient: "Patient", doctor: "Doctor", admin: "MedConnect" };
+const CANCELLED_BY: Record<string, string> = { patient: "Patient", doctor: "Doctor", admin: "hamaradoctor" };
 
 const columns: Column<AppointmentItem>[] = [
   { header: "ID", cell: (a) => <span className="font-mono text-xs">{a.id}</span> },

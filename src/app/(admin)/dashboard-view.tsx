@@ -19,7 +19,7 @@ export function DashboardView() {
 
   return (
     <>
-      <PageHeader title="Dashboard" subtitle="Where things stand on MedConnect." />
+      <PageHeader title="Dashboard" subtitle="Where things stand on hamaradoctor." />
       {!s ? (
         stats.error ? (
           <ErrorState message={`Couldn't load the figures: ${stats.error.message}`} onRetry={stats.reload} />

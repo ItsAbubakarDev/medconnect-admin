@@ -27,16 +27,18 @@ import { doctorName, fieldLabel, formatDateTime, formatFee, plural } from "@/lib
 import type { DoctorDetail } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
 
+import { DoctorDocuments } from "./doctor-documents";
 import { PmdcCheck } from "./pmdc-check";
 
 type Dialog = "approve" | "reject" | "suspend" | "reinstate" | null;
 
 const STATUS_TEXT: Record<DoctorDetail["verification_status"], string> = {
   draft: "The doctor hasn't submitted the profile for review yet.",
-  pending: "Submitted for review. Check the PMDC register, then approve or reject.",
+  pending: "Sent for review. Open the documents, check the PMDC register, then approve or reject.",
   verified: "Verified: patients can find and book this doctor (while the account is active).",
   rejected: "Rejected. The doctor was told why and can fix the profile and submit it again.",
   suspended: "Suspended: hidden from patients and can't be booked.",
+  expired: "The PMDC registration ran out: hidden from patients until the doctor sends a renewed one and it's approved.",
 };
 
 function MissingFields({ fields }: { fields: string[] }) {
@@ -156,6 +158,7 @@ export function DoctorView() {
                 ]}
               />
               <MissingFields fields={d.missing_fields} />
+              <DoctorDocuments doctorId={d.id} version={d.verification_submitted_at} />
               <PmdcCheck number={d.pmdc_number} name={d.full_name} registerUrl={d.pmdc_register_url} />
               {verificationActions && <div className="flex flex-wrap gap-2">{verificationActions}</div>}
             </div>
@@ -257,8 +260,8 @@ export function DoctorView() {
           </p>
           {d.pmdc_number && (
             <p className="font-semibold text-ink">
-              Only approve after checking PMDC number <span className="font-mono">{d.pmdc_number}</span> on the PMDC register and that the
-              name matches.
+              Only approve after opening the documents, checking PMDC number <span className="font-mono">{d.pmdc_number}</span> on the PMDC
+              register, and seeing that the name matches on both.
             </p>
           )}
           {d.missing_fields.length > 0 && (

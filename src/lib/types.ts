@@ -1,7 +1,7 @@
 // Mirrors the admin API contract (hamaradoctor-backend /admin/*). Admins never see health data:
 // no medical records, prescriptions, documents, assistant chats, reasons for visit or notes.
 
-export type VerificationStatus = "draft" | "pending" | "verified" | "rejected" | "suspended";
+export type VerificationStatus = "draft" | "pending" | "verified" | "rejected" | "suspended" | "expired";
 export type AppointmentStatus = "pending" | "confirmed" | "completed" | "cancelled" | "expired";
 export type ReviewStatus = "visible" | "hidden";
 export type TargetType = "doctor" | "user" | "review";
@@ -202,4 +202,15 @@ export interface AiQuality {
   by_field: AiFieldQuality[];
   by_model: AiModelQuality[];
   red_flags: AiFlagCounts[];
+}
+
+/** A file the doctor uploaded as proof (GET /admin/doctors/{id}/documents). */
+export interface DoctorDocument {
+  id: number;
+  kind: "degree" | "pmdc_certificate" | "other";
+  title: string | null;
+  content_type: string;
+  size_bytes: number;
+  original_filename: string;
+  uploaded_at: string;
 }

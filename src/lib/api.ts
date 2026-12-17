@@ -201,9 +201,11 @@ interface RequestOptions {
   /** Send the access token (default true). Login and logout pass false. */
   auth?: boolean;
   signal?: AbortSignal;
+  /** "blob" for a file (it needs the access token, so a plain link can't open it). */
+  responseType?: "json" | "blob";
 }
 
-export async function api<T>(path: string, { method = "GET", body, auth = true, signal }: RequestOptions = {}): Promise<T> {
+export async function api<T>(path: string, { method = "GET", body, auth = true, signal, responseType = "json" }: RequestOptions = {}): Promise<T> {
   const send = async (access: string | null) => {
     const headers: Record<string, string> = {};
     if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -223,6 +225,7 @@ export async function api<T>(path: string, { method = "GET", body, auth = true, 
   };
 
   const res = await withSession(send, auth);
+  if (responseType === "blob" && res.ok) return (await res.blob()) as T;
   const data: unknown = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) throw new ApiError(res.status, errorMessage(data, res.status), retryAfterOf(res));
   return data as T;

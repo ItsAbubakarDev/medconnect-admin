@@ -9,6 +9,7 @@ export const VERIFICATION: Record<VerificationStatus, { label: string; tone: Bad
   verified: { label: "Verified", tone: "success" },
   rejected: { label: "Rejected", tone: "danger" },
   suspended: { label: "Suspended", tone: "danger" },
+  expired: { label: "Registration expired", tone: "danger" },
 };
 
 export function VerificationBadge({ status }: { status: VerificationStatus }) {

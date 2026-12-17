@@ -89,6 +89,9 @@ const FIELD_LABELS: Record<string, string> = {
   specialty: "Specialty",
   qualifications: "Qualifications",
   pmdc_number: "PMDC number",
+  pmdc_registration_type: "PMDC registration type",
+  documents: "A degree or PMDC certificate",
+  practice: "Where they consult (a clinic, or online)",
   city: "City (or offers online consultations)",
   offers_online: "City (or offers online consultations)",
 };
